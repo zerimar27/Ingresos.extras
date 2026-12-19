@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de Apps — @angibeldigital</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F172A',
+            navyLight: '#1E293B',
+            gold: '#F59E0B',
+            goldDark: '#D97706',
+            accentBlue: '#2563EB',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease-out, opacity 0.25s ease-out;
+      opacity: 0;
+    }
+    .accordion-content.open {
+      max-height: 1200px;
+      opacity: 1;
+      transition: max-height 0.45s ease-in, opacity 0.3s ease-in;
+    }
+    .chevron {
+      transition: transform 0.3s ease;
+    }
+    .chevron.rotate {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification (for copy feedback) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy text-white px-5 py-3 rounded-full shadow-xl border border-gold/40 flex items-center gap-2 text-sm font-medium opacity-0 pointer-events-none transition-all duration-300">
+    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <span id="toast-message">¡Copiado al portapapeles!</span>
+  </div>
+
+  <!-- Header / Hero Section -->
+  <header class="bg-navy text-white relative overflow-hidden shadow-lg">
+    <div class="absolute inset-0 opacity-15 pointer-events-none">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-accentBlue blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto px-5 py-10 sm:py-12 text-center">
+      <!-- Brand Badge -->
+      <div class="inline-flex items-center gap-2 bg-navyLight/90 border border-gold/40 px-4 py-1.5 rounded-full mb-5 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+        <span class="text-gold font-bold text-sm tracking-wide">@angibeldigital</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+        Mis 6 Apps para Gestionar tu Tiempo, Caminar y Jugar
+      </h1>
+
+      <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Explora los enlaces directos, copia tus códigos de invitación con un solo toque y sigue el paso a paso para empezar a usarlas hoy mismo.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Category Filters -->
+    <section aria-label="Filtros de categoría" class="mb-8">
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" id="filter-container">
+        <button data-filter="Todas" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-navy text-white shadow-md">
+          Todas (6)
+        </button>
+        <button data-filter="Gestión de tiempo" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-white text-slate-700 border border-slate-200 hover:border-accentBlue">
+          Gestión de tiempo (3)
+        </button>
+        <button data-filter="Caminar" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-white text-slate-700 border border-slate-200 hover:border-accentBlue">
+          Caminar (1)
+        </button>
+        <button data-filter="Juegos" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-white text-slate-700 border border-slate-200 hover:border-accentBlue">
+          Juegos (2)
+        </button>
+      </div>
+    </section>
+
+    <!-- Apps Grid -->
+    <section id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+      <!-- Cards injected dynamically by JS -->
+    </section>
+
+    <!-- Interactive Checklist Section -->
+    <section class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+      <div class="bg-navy text-white p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+              <span class="text-gold">✓</span> Mi Progreso para Empezar Hoy
+            </h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1">
+              Marca cada paso completado. Tu progreso se guarda automáticamente en este dispositivo.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 bg-navyLight px-3.5 py-1.5 rounded-full border border-slate-700 self-start sm:self-center">
+            <span id="progress-text" class="text-sm font-bold text-gold">0 / 6</span>
+            <span class="text-xs text-slate-300">completados</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-goldDark to-gold rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 divide-y divide-slate-100" id="checklist-container">
+        <!-- Checklist items injected dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-slate-400 text-center py-8 px-4 mt-10 border-t border-slate-800">
+    <p class="text-sm font-semibold text-white mb-1">
+      Guía Oficial de <span class="text-gold">@angibeldigital</span>
+    </p>
+    <p class="text-xs text-slate-400 max-w-md mx-auto">
+      Si tienes dudas con algún registro o código, revisa los videos fijados en mi perfil de TikTok.
+    </p>
+  </footer>
+
+  <!-- App Logic -->
+  <script>
+    // Data sourced directly from the updated PDF guide
+    const appsData = [
+      {
+        id: "timeback",
+        name: "TimeBack",
+        category: "Gestión de tiempo",
+        code: "8208C09737",
+        url: "https://timeback.mifustudio.com/invite?code=8208C09737",
+        isExternalUrl: true,
+        searchName: null,
+        howToEnter: [
+          "Haz clic en el enlace de invitación o cópialo en tu navegador móvil.",
+          "Descarga e instala la aplicación desde la tienda oficial.",
+          "Crea tu cuenta con tu correo electrónico o inicio rápido.",
+          "En el campo de código de invitación, ingresa: 8208C09737."
+        ],
+        howToUse: [
+          "Elige la actividad o categoría que vas a realizar (ej. concentración, familia, lectura, tiempo libre).",
+          "Inicia el temporizador y mantén el teléfono sin distracciones.",
+          "Al finalizar cada bloque, revisa tu registro y acumula puntos o recompensas.",
+          "Mantén tu racha diaria para aprovechar al máximo los beneficios."
+        ],
+        tip: "Puedes ver el tutorial en video fijado en mi perfil de TikTok @angibeldigital."
+      },
+      {
+        id: "minuteback",
+        name: "MinuteBack",
+        category: "Gestión de tiempo",
+        code: "18J6GZ",
+        url: "https://d.minuteback.fit/s/JRRy",
+        isExternalUrl: true,
+        searchName: null,
+        howToEnter: [
+          "Abre el enlace de invitación: https://d.minuteback.fit/s/JRRy.",
+          "Instala MinuteBack en tu dispositivo móvil.",
+          "Regístrate y completa tu perfil inicial.",
+          "Introduce el código de invitación: 18J6GZ para vincular tu cuenta."
+        ],
+        howToUse: [
+          "Selecciona la opción para iniciar un momento sin pantalla o una pausa rápida.",
+          "Activa el temporizador y evita usar el celular durante ese periodo.",
+          "Reclama las recompensas desbloqueadas al cumplir tus minutos diarios.",
+          "Consulta tu Mapa de Vida diario y el registro de 7 días para seguir tu progreso."
+        ],
+        tip: "Empieza con bloques cortos (3 a 10 minutos) si es tu primera vez usando la app."
+      },
+      {
+        id: "lifecast",
+        name: "LifeCast",
+        category: "Gestión de tiempo",
+        code: "2P62J6",
+        url: "https://d.lifecast.day/s/JRRy",
+        isExternalUrl: true,
+        searchName: null,
+        howToEnter: [
+          "Ingresa al enlace: https://d.lifecast.day/s/JRRy.",
+          "Descarga la aplicación en tu teléfono.",
+          "Crea tu cuenta y acepta los permisos básicos necesarios.",
+          "Si te solicita código de invitación, ingresa: 2P62J6."
+        ],
+        howToUse: [
+          "Configura tus metas o hábitos diarios de tiempo.",
+          "Inicia tus sesiones de enfoque desde la pantalla principal.",
+          "Revisa tus resúmenes diarios para ver cómo distribuyes tu tiempo.",
+          "Ajusta tus objetivos cada semana según tu rutina."
+        ],
+        tip: "Combina LifeCast con TimeBack o MinuteBack para llevar un seguimiento completo de tu día."
+      },
+      {
+        id: "wallbucks",
+        name: "Wallbucks",
+        category: "Caminar",
+        code: "6UQ3EQ",
+        url: "https://play.google.com/store/apps/details?id=com.walk.bucks",
+        isExternalUrl: true,
+        searchName: null,
+        howToEnter: [
+          "Descarga Wallbucks desde Google Play usando el botón de enlace.",
+          "Crea tu cuenta y concede permiso para contar pasos (actividad física / salud).",
+          "Ingresa el código de invitación: 6UQ3EQ al registrarte."
+        ],
+        howToUse: [
+          "Lleva tu teléfono contigo al caminar durante tus actividades diarias.",
+          "Abre la app al final del día para sincronizar tus pasos.",
+          "Reclama las bonificaciones o cajas diarias disponibles.",
+          "Revisa el historial semanal para mantener tu meta de caminata."
+        ],
+        tip: "Activa las notificaciones para no olvidar reclamar tu progreso del día."
+      },
+      {
+        id: "magic-car",
+        name: "Magic Car",
+        category: "Juegos",
+        code: "13625040",
+        url: null,
+        isExternalUrl: false,
+        searchName: "Magic Car",
+        howToEnter: [
+          "Busca \"Magic Car\" en Google Play Store y descárgala.",
+          "Inicia sesión o crea tu perfil de jugador.",
+          "Introduce el código de invitación 13625040 en ajustes o inicio."
+        ],
+        howToUse: [
+          "Completa el tutorial inicial del juego para conocer los controles.",
+          "Participa en las carreras o niveles diarios para avanzar.",
+          "Reclama las monedas, premios o cofres que obtengas al completar retos.",
+          "Mantén un horario equilibrado para jugar en tus momentos de descanso."
+        ],
+        tip: "Ideal para desconectar unos minutos después de terminar tus bloques de enfoque."
+      },
+      {
+        id: "run-team",
+        name: "Run Team",
+        category: "Juegos",
+        code: "26486621",
+        url: null,
+        isExternalUrl: false,
+        searchName: "Run Team",
+        howToEnter: [
+          "Busca \"Run Team\" en Google Play Store y descárgala.",
+          "Crea tu cuenta de usuario dentro del juego.",
+          "Agrega el código de invitación 26486621 en el apartado de referidos o equipo."
+        ],
+        howToUse: [
+          "Aprende la mecánica principal en la primera partida.",
+          "Juega las misiones o rondas disponibles cada día.",
+          "Reclama las recompensas y sube de nivel con tu progreso.",
+          "Comparte tus avances o dudas en los comentarios de @angibeldigital."
+        ],
+        tip: "Revisa si hay recompensas diarias por iniciar sesión todos los días."
+      }
+    ];
+
+    const checklistItems = [
+      { id: "chk-timeback", text: "Descargué y registré mi cuenta en TimeBack con el código 8208C09737" },
+      { id: "chk-minuteback", text: "Descargué y registré mi cuenta en MinuteBack con el código 18J6GZ" },
+      { id: "chk-lifecast", text: "Descargué y configuré LifeCast con el código 2P62J6" },
+      { id: "chk-wallbucks", text: "Instalé Wallbucks, activé el conteo de pasos y usé el código 6UQ3EQ" },
+      { id: "chk-games", text: "Descargué Magic Car (13625040) y Run Team (26486621) para mis momentos de descanso" },
+      { id: "chk-follow", text: "Seguí a @angibeldigital en TikTok para ver los videos actualizados y resolver dudas" }
+    ];
+
+    const STORAGE_KEY = "angibeldigital_checklist_v1";
+    let toastTimer = null;
+
+    // Show non-blocking toast notification
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMessage = document.getElementById("toast-message");
+      toastMessage.textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 2200);
+    }
+
+    // Copy helper using document.execCommand('copy') for iframe compatibility
+    function copyText(text, buttonEl, defaultLabel) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("¡Copiado! " + text);
+        if (buttonEl) {
+          const originalHTML = buttonEl.innerHTML;
+          buttonEl.innerHTML = `<svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>¡Copiado!`;
+          buttonEl.classList.add("bg-emerald-600", "text-white", "border-emerald-600");
+          setTimeout(() => {
+            buttonEl.innerHTML = originalHTML;
+            buttonEl.classList.remove("bg-emerald-600", "text-white", "border-emerald-600");
+          }, 1800);
+        }
+      } catch (err) {
+        showToast("No se pudo copiar automáticamente");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Return badge styling based on category
+    function getCategoryBadge(category) {
+      if (category === "Gestión de tiempo") {
+        return "bg-blue-50 text-accentBlue border-blue-200";
+      } else if (category === "Caminar") {
+        return "bg-amber-50 text-goldDark border-amber-200";
+      }
+      return "bg-slate-100 text-navy border-slate-300";
+    }
+
+    // Render app cards based on active filter
+    function renderApps(filter = "Todas") {
+      const grid = document.getElementById("apps-grid");
+      const filtered = filter === "Todas"
+        ? appsData
+        : appsData.filter(app => app.category === filter);
+
+      grid.innerHTML = filtered.map(app => {
+        const badgeClass = getCategoryBadge(app.category);
+
+        const primaryAction = app.isExternalUrl
+          ? `<a href="${app.url}" target="_blank" rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-accentBlue hover:bg-blue-700 text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-sm transition-colors">
+                <span>Abrir enlace de invitación</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14M5 7v11a2 2 0 002 2h11"></path>
+                </svg>
+             </a>`
+          : `<div class="space-y-1.5">
+               <button type="button" onclick="copyText('${app.searchName}', this)"
+                 class="w-full inline-flex items-center justify-center gap-2 bg-accentBlue hover:bg-blue-700 text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-sm transition-colors">
+                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                 </svg>
+                 <span>Copiar nombre para Play Store</span>
+               </button>
+               <p class="text-[11px] text-slate-500 text-center">Buscar en Play Store como <strong>${app.searchName}</strong></p>
+             </div>`;
+
+        return `
+          <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden flex flex-col">
+            <!-- Card Top Accent Bar -->
+            <div class="h-1.5 bg-gradient-to-r from-navy via-accentBlue to-gold"></div>
+
+            <div class="p-5 flex-1 flex flex-col">
+              <!-- Title & Category -->
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <h3 class="text-xl font-extrabold text-navy tracking-tight">${app.name}</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full border shrink-0 ${badgeClass}">
+                  ${app.category}
+                </span>
+              </div>
+
+              <!-- Invite Code Box -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 mb-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Código de invitación</span>
+                  <span class="block font-mono text-lg font-bold text-navy truncate">${app.code}</span>
+                </div>
+                <button type="button" onclick="copyText('${app.code}', this)"
+                  class="shrink-0 bg-gold hover:bg-goldDark text-navy font-bold text-xs sm:text-sm py-2.5 px-3.5 rounded-xl border border-goldDark/30 shadow-sm transition-colors flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                  </svg>
+                  <span>Copiar código</span>
+                </button>
+              </div>
+
+              <!-- Primary Action -->
+              <div class="mb-4">
+                ${primaryAction}
+              </div>
+
+              <!-- Accordion Trigger -->
+              <button type="button" onclick="toggleAccordion('${app.id}')"
+                class="mt-auto w-full flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-navy font-semibold text-sm transition-colors">
+                <span>Ver paso a paso</span>
+                <svg id="chevron-${app.id}" class="chevron w-4 h-4 text-navy" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+
+              <!-- Accordion Content -->
+              <div id="accordion-${app.id}" class="accordion-content">
+                <div class="pt-4 mt-3 border-t border-slate-100 space-y-4 text-sm text-slate-700">
+                  <div>
+                    <h4 class="font-bold text-navy mb-1.5 flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-accentBlue"></span> Cómo ingresar
+                    </h4>
+                    <ol class="list-decimal list-inside space-y-1 pl-1">
+                      ${app.howToEnter.map(step => `<li class="leading-relaxed">${step}</li>`).join("")}
+                    </ol>
+                  </div>
+
+                  <div>
+                    <h4 class="font-bold text-navy mb-1.5 flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Cómo usarla paso a paso
+                    </h4>
+                    <ol class="list-decimal list-inside space-y-1 pl-1">
+                      ${app.howToUse.map(step => `<li class="leading-relaxed">${step}</li>`).join("")}
+                    </ol>
+                  </div>
+
+                  <div class="bg-amber-50 border-l-4 border-gold rounded-r-xl p-3 text-xs sm:text-sm text-navy">
+                    <strong class="text-goldDark">Tip:</strong> ${app.tip}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Toggle step-by-step accordion
+    function toggleAccordion(appId) {
+      const content = document.getElementById(`accordion-${appId}`);
+      const chevron = document.getElementById(`chevron-${appId}`);
+      if (!content) return;
+      content.classList.toggle("open");
+      if (chevron) chevron.classList.toggle("rotate");
+    }
+
+    // Setup category filter buttons
+    function initFilters() {
+      const buttons = document.querySelectorAll(".filter-btn");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => {
+            b.classList.remove("bg-navy", "text-white", "shadow-md");
+            b.classList.add("bg-white", "text-slate-700", "border", "border-slate-200");
+          });
+          btn.classList.remove("bg-white", "text-slate-700", "border", "border-slate-200");
+          btn.classList.add("bg-navy", "text-white", "shadow-md");
+          renderApps(btn.dataset.filter);
+        });
+      });
+    }
+
+    // Load checklist state from localStorage
+    function loadChecklistState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    // Save checklist state to localStorage
+    function saveChecklistState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors silently
+      }
+    }
+
+    // Render checklist and progress bar
+    function renderChecklist() {
+      const container = document.getElementById("checklist-container");
+      const state = loadChecklistState();
+
+      container.innerHTML = checklistItems.map(item => {
+        const checked = !!state[item.id];
+        return `
+          <label class="flex items-start gap-3.5 py-3.5 cursor-pointer group select-none">
+            <input type="checkbox" data-id="${item.id}" ${checked ? "checked" : ""}
+              class="mt-0.5 w-5 h-5 rounded border-slate-300 text-gold focus:ring-gold cursor-pointer accent-amber-500 shrink-0">
+            <span class="text-sm sm:text-base leading-snug transition-colors ${checked ? "line-through text-slate-400" : "text-slate-700 group-hover:text-navy"}">
+              ${item.text}
+            </span>
+          </label>
+        `;
+      }).join("");
+
+      container.querySelectorAll("input[type='checkbox']").forEach(checkbox => {
+        checkbox.addEventListener("change", (e) => {
+          const currentState = loadChecklistState();
+          currentState[e.target.dataset.id] = e.target.checked;
+          saveChecklistState(currentState);
+          renderChecklist();
+        });
+      });
+
+      updateProgress(state);
+    }
+
+    // Update progress bar and counter
+    function updateProgress(state) {
+      const total = checklistItems.length;
+      const completed = checklistItems.filter(item => state[item.id]).length;
+      const percentage = Math.round((completed / total) * 100);
+      document.getElementById("progress-text").textContent = `${completed} / ${total}`;
+      document.getElementById("progress-bar").style.width = `${percentage}%`;
+    }
+
+    // Initialize app on load
+    document.addEventListener("DOMContentLoaded", () => {
+      initFilters();
+      renderApps("Todas");
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
